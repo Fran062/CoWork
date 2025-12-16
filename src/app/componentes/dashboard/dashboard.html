@@ -1,0 +1,53 @@
+<section
+  class="w-full bg-white rounded-2xl shadow-lg p-10 flex flex-col gap-8 mb-6"
+>
+  <div>
+    <h2 class="text-3xl font-bold text-gray-800 mb-3">
+      Bienvenido/a a <span class="text-[#0b4fa1]">CoWork</span>
+    </h2>
+
+    <p class="text-gray-600 leading-relaxed max-w-2xl">
+      Aquí podrás gestionar tus proyectos, compartir documentos y
+      coordinar tareas con tu equipo de manera eficiente.
+    </p>
+  </div>
+  
+  <div>
+    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+      Las 3 Tareas más Urgentes por Realizar
+    </h3>
+
+    @if (isLoading) {
+        <p class="text-gray-500">Cargando tareas urgentes...</p>
+    } 
+    @else {
+      @if (urgentTasks.length > 0) {
+        <div class="flex flex-col gap-3">
+          @for (task of urgentTasks; track task.id) {
+            <a
+              [routerLink]="['/gestionProyecto', task.proyectoId]" 
+              class="border rounded-xl p-4 hover:shadow-md transition bg-red-50 block border-l-4 border-red-500"
+            >
+              <p class="text-gray-800 font-semibold">{{ task.nombre }}</p>
+
+              <p class="text-red-600 text-sm font-medium">
+                Vence el: {{ task.fechaLimite | date: 'dd/MM/yyyy' }}
+              </p>
+            </a>
+          }
+        </div>
+      } 
+      @else {
+        <p class="text-gray-500">¡Felicidades! No tienes tareas urgentes pendientes.</p>
+      }
+    }
+  </div>
+
+  <div class="pt-4">
+    <a
+      [routerLink]="['/listadoProyectos']"
+      class="bg-[#0b4fa1] text-white w-full sm:w-auto px-8 py-3 rounded-xl font-medium hover:bg-blue-800 transition text-center"
+      >Ir a Mis proyectos</a
+    >
+  </div>
+</section>

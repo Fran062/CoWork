@@ -1,0 +1,1606 @@
+--- Directory Tree for: CoWork ---
+Located at: /mnt/c/Users/Fran/proyectos_Angular/CoWork
+
+Info: 'tree' not found. Using built-in tree implementation.
+CoWork/
+├── .angular/
+├── .editorconfig
+├── .gitignore
+├── .hintrc
+├── .vscode/
+├── README.md
+├── catlr.txt
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── app.config.ts
+│   │   ├── app.css
+│   │   ├── app.html
+│   │   ├── app.routes.ts
+│   │   ├── app.spec.ts
+│   │   ├── app.ts
+│   │   ├── componentes/
+│   │   │   ├── dashboard/
+│   │   │   │   ├── dashboard.css
+│   │   │   │   ├── dashboard.html
+│   │   │   │   ├── dashboard.spec.ts
+│   │   │   │   └── dashboard.ts
+│   │   │   ├── header/
+│   │   │   │   ├── header.css
+│   │   │   │   ├── header.html
+│   │   │   │   ├── header.spec.ts
+│   │   │   │   └── header.ts
+│   │   │   ├── listado-proyectos/
+│   │   │   │   ├── listado-proyectos.css
+│   │   │   │   ├── listado-proyectos.html
+│   │   │   │   ├── listado-proyectos.spec.ts
+│   │   │   │   └── listado-proyectos.ts
+│   │   │   ├── login/
+│   │   │   │   ├── login.css
+│   │   │   │   ├── login.html
+│   │   │   │   ├── login.spec.ts
+│   │   │   │   └── login.ts
+│   │   │   ├── modal/
+│   │   │   │   ├── modal.css
+│   │   │   │   ├── modal.html
+│   │   │   │   ├── modal.spec.ts
+│   │   │   │   └── modal.ts
+│   │   │   ├── nuevo-proyecto/
+│   │   │   │   ├── nuevo-proyecto.css
+│   │   │   │   ├── nuevo-proyecto.html
+│   │   │   │   ├── nuevo-proyecto.spec.ts
+│   │   │   │   └── nuevo-proyecto.ts
+│   │   │   └── toast/
+│   │   │       ├── toast.css
+│   │   │       ├── toast.html
+│   │   │       ├── toast.spec.ts
+│   │   │       └── toast.ts
+│   │   ├── modelos/
+│   │   │   ├── notificacion.ts
+│   │   │   ├── proyecto.ts
+│   │   │   └── tarea.ts
+│   │   └── servicios/
+│   │       ├── auth-service.spec.ts
+│   │       ├── auth-service.ts
+│   │       ├── notificacion.service.spec.ts
+│   │       ├── notificacion.service.ts
+│   │       ├── proyecto.service.spec.ts
+│   │       ├── proyecto.service.ts
+│   │       ├── tarea.service.spec.ts
+│   │       └── tarea.service.ts
+│   ├── index.html
+│   ├── main.ts
+│   └── styles.css
+├── tsconfig.app.json
+├── tsconfig.json
+└── tsconfig.spec.json
+
+--- File Contents (Recursive) for: CoWork ---
+--- .editorconfig ---
+# Editor configuration, see https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.ts]
+quote_type = single
+ij_typescript_use_double_quotes = false
+
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+
+--- .gitignore ---
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# System files
+.DS_Store
+Thumbs.db
+
+--- .hintrc ---
+{
+  "extends": [
+    "development"
+  ],
+  "hints": {
+    "axe/name-role-value": [
+      "default",
+      {
+        "button-name": "off"
+      }
+    ]
+  }
+}
+
+--- README.md ---
+# CoWork
+
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.2.
+
+## Development server
+
+To start a local development server, run:
+
+```bash
+ng serve
+```
+
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+
+## Code scaffolding
+
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+
+```bash
+ng generate component component-name
+```
+
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+
+```bash
+ng generate --help
+```
+
+## Building
+
+To build the project run:
+
+```bash
+ng build
+```
+
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+## Running unit tests
+
+To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+
+```bash
+ng test
+```
+
+## Running end-to-end tests
+
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+--- src/app/app.config.ts ---
+import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter } from '@angular/router';
+
+import { routes } from './app.routes';
+import { provideHttpClient } from '@angular/common/http';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes),
+    provideHttpClient()
+  ]
+};
+
+--- src/app/app.css ---
+
+--- src/app/app.html ---
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen flex flex-col">
+  
+  @if (!isLoginPage()) {
+    <app-header></app-header>
+  }
+
+  <main class="flex-1 flex flex-col items-center p-6">
+    <div class="w-full max-w-6xl">
+        <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <app-toast></app-toast>
+
+</body>
+--- src/app/app.routes.ts ---
+import { Routes } from '@angular/router';
+import { Login } from './componentes/login/login';
+import { Dashboard } from './componentes/dashboard/dashboard';
+import { ListadoProyectos } from './componentes/listado-proyectos/listado-proyectos';
+import { NuevoProyecto } from './componentes/nuevo-proyecto/nuevo-proyecto';
+
+export const routes: Routes = [
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: 'login', component: Login },
+  { path: 'pantallaInicio', component: Dashboard },
+  { path: 'listadoProyectos', component: ListadoProyectos },
+  { path: 'creacionNuevoProyecto', component: NuevoProyecto },
+  { path: 'gestionProyecto/:id', component: ListadoProyectos }, 
+  { path: '**', redirectTo: '/login' }
+
+];
+
+--- src/app/app.spec.ts ---
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render title', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, CoWork');
+  });
+});
+
+--- src/app/app.ts ---
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
+import { Header } from "./componentes/header/header";
+import { HttpClient } from '@angular/common/http';
+import { Toast } from "./componentes/toast/toast";
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, Header, Toast],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+
+  private httpClient = inject(HttpClient);
+
+  protected readonly title = signal('CoWork');
+
+  isLoginPage(): boolean {
+    return this.router.url === '/login';
+  }
+  
+  constructor(public router: Router) {}
+}
+
+--- src/app/componentes/dashboard/dashboard.css ---
+
+--- src/app/componentes/dashboard/dashboard.html ---
+<section
+  class="w-full bg-white rounded-2xl shadow-lg p-10 flex flex-col gap-8 mb-6"
+>
+  <div>
+    <h2 class="text-3xl font-bold text-gray-800 mb-3">
+      Bienvenido/a a <span class="text-[#0b4fa1]">CoWork</span>
+    </h2>
+
+    <p class="text-gray-600 leading-relaxed max-w-2xl">
+      Aquí podrás gestionar tus proyectos, compartir documentos y
+      coordinar tareas con tu equipo de manera eficiente.
+    </p>
+  </div>
+  
+  <div>
+    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+      Las 3 Tareas más Urgentes por Realizar
+    </h3>
+
+    @if (isLoading) {
+        <p class="text-gray-500">Cargando tareas urgentes...</p>
+    } 
+    @else {
+      @if (urgentTasks.length > 0) {
+        <div class="flex flex-col gap-3">
+          @for (task of urgentTasks; track task.id) {
+            <a
+              [routerLink]="['/gestionProyecto', task.proyectoId]" 
+              class="border rounded-xl p-4 hover:shadow-md transition bg-red-50 block border-l-4 border-red-500"
+            >
+              <p class="text-gray-800 font-semibold">{{ task.nombre }}</p>
+
+              <p class="text-red-600 text-sm font-medium">
+                Vence el: {{ task.fechaLimite | date: 'dd/MM/yyyy' }}
+              </p>
+            </a>
+          }
+        </div>
+      } 
+      @else {
+        <p class="text-gray-500">¡Felicidades! No tienes tareas urgentes pendientes.</p>
+      }
+    }
+  </div>
+
+  <div class="pt-4">
+    <a
+      [routerLink]="['/listadoProyectos']"
+      class="bg-[#0b4fa1] text-white w-full sm:w-auto px-8 py-3 rounded-xl font-medium hover:bg-blue-800 transition text-center"
+      >Ir a Mis proyectos</a
+    >
+  </div>
+</section>
+--- src/app/componentes/dashboard/dashboard.spec.ts ---
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Dashboard } from './dashboard';
+
+describe('Dashboard', () => {
+  let component: Dashboard;
+  let fixture: ComponentFixture<Dashboard>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Dashboard]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(Dashboard);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+--- src/app/componentes/dashboard/dashboard.ts ---
+import { Component } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { ProyectoService } from '../../servicios/proyecto.service';
+import { Proyecto } from '../../modelos/proyecto';
+import { Tarea } from '../../modelos/tarea';
+import { TareaService } from '../../servicios/tarea.service';
+import { DatePipe } from '@angular/common';
+
+@Component({
+  selector: 'app-dashboard',
+  imports: [RouterLink, DatePipe],
+  templateUrl: './dashboard.html',
+  styleUrl: './dashboard.css',
+})
+export class Dashboard {
+  urgentTasks: Tarea[] = []; 
+  isLoading: boolean = true;
+  
+
+  constructor(
+    private tareaService: TareaService, 
+    private router: Router
+  ) { }
+
+  ngOnInit(): void {
+    this.loadUrgentTasks();
+  }
+
+  loadUrgentTasks(): void { 
+    this.isLoading = true;
+    this.tareaService.getAllTasks().subscribe({
+      next: (tasks: Tarea[]) => {
+        this.urgentTasks = tasks
+            .sort((a, b) => {
+              const dateA = new Date(a.fechaLimite).getTime();
+              const dateB = new Date(b.fechaLimite).getTime();
+
+              return dateA - dateB;
+            }) 
+            .slice(0, 3); 
+            
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('Error al cargar tareas urgentes:', err);
+        this.isLoading = false;
+      }
+    });
+  }
+}
+
+--- src/app/componentes/header/header.css ---
+
+--- src/app/componentes/header/header.html ---
+<header class="bg-[#0b4fa1] text-white shadow-md">
+  <div
+    class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center"
+  >
+    <div class="flex items-center gap-3">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-users-icon lucide-users"
+      >
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <circle cx="9" cy="7" r="4" />
+      </svg>
+      <h1 class="text-lg font-semibold tracking-wide">CoWork</h1>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a
+        [routerLink]="['/pantallaInicio']"
+        class="bg-white text-[#0b4fa1] px-4 py-2 rounded-xl font-medium hover:bg-blue-50 transition"
+        >Inicio</a
+      >
+      
+      <a
+        [routerLink]="['/listadoProyectos']"
+        class="bg-white text-[#0b4fa1] px-4 py-2 rounded-xl font-medium hover:bg-blue-50 transition"
+        >Mis proyectos</a
+      >
+
+      <button
+        (click)="logout()"
+        class="bg-white text-[#0b4fa1] px-4 py-2 rounded-xl font-medium hover:bg-blue-50 transition"
+        aria-label="Cerrar sesión"
+      >
+        Cerrar sesión
+      </button>
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="35"
+        height="35"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-user-icon lucide-user"
+        style="border-radius: 100%; border: solid white; padding: 1px"
+      >
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+    </div>
+  </div>
+</header>
+--- src/app/componentes/header/header.spec.ts ---
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Header } from './header';
+
+describe('Header', () => {
+  let component: Header;
+  let fixture: ComponentFixture<Header>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Header]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(Header);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+--- src/app/componentes/header/header.ts ---
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../servicios/auth-service';
+
+@Component({
+  selector: 'app-header',
+  imports: [RouterLink],
+  templateUrl: './header.html',
+  styleUrl: './header.css',
+})
+export class Header {
+
+constructor(private authService: AuthService) { }
+
+  logout(): void {
+    this.authService.logout();
+  }
+}
+
+--- src/app/componentes/listado-proyectos/listado-proyectos.css ---
+
+--- src/app/componentes/listado-proyectos/listado-proyectos.html ---
+<section class="w-full bg-white rounded-2xl shadow-lg p-8 space-y-6 mb-6">
+  <div class="flex justify-between items-center border-b pb-3">
+    <h2 class="text-2xl italic font-semibold text-gray-800">Mis proyectos</h2>
+    <a
+      [routerLink]="['/creacionNuevoProyecto']"
+      class="bg-[#0b4fa1] text-white rounded-xl px-4 py-2 font-medium hover:bg-blue-800 transition"
+    >
+      + Nuevo proyecto
+    </a>
+  </div>
+
+  @if (isLoading) {
+  <p class="text-gray-600 p-4">Cargando listado de proyectos...</p>
+  } @else { @if (projects.length > 0) {
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-gray-300 text-gray-700">
+          <th class="py-3 px-4 font-medium">Nombre</th>
+          <th class="py-3 px-4 text-center"></th>
+          <th class="py-3 px-4 text-center"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (project of projects; track project.id) {
+        <tr class="border-b hover:bg-gray-200 transition">
+          <td class="td-link-container">
+            <a [routerLink]="['/gestionProyecto', project.id]" class="full-cell-link">
+              <span>{{ project.nombre }}</span>
+            </a>
+          </td>
+
+          <td class="py-3 px-4 text-center">
+            <button
+              (click)="debug(project)"
+              class="text-blue-600 font-medium hover:text-blue-800 hover:underline transition"
+            >
+              Editar nombre del Proyecto
+            </button>
+          </td>
+
+          <app-modal
+            [isVisible]="isModalVisible"
+            [projectId]="projectToEditId"
+            [currentName]="projectToEditName"
+            (close)="closeModal()"
+            (save)="handleSave($event)"
+          ></app-modal>
+
+          <td class="py-3 px-4 text-red-600 font-medium text-center">
+            <a (click)="deleteProject(project.id)" class="hover:underline cursor-pointer"
+              >x Eliminar proyecto</a
+            >
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  } @else {
+  <p class="text-gray-600 p-4">Aún no tienes proyectos creados. ¡Empieza uno!</p>
+  } }
+</section>
+
+--- src/app/componentes/listado-proyectos/listado-proyectos.spec.ts ---
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { ListadoProyectos } from './listado-proyectos';
+
+describe('ListadoProyectos', () => {
+  let component: ListadoProyectos;
+  let fixture: ComponentFixture<ListadoProyectos>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ListadoProyectos]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(ListadoProyectos);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+--- src/app/componentes/listado-proyectos/listado-proyectos.ts ---
+import { Component } from '@angular/core';
+import { Proyecto } from '../../modelos/proyecto';
+import { Router, RouterLink } from '@angular/router';
+import { ProyectoService } from '../../servicios/proyecto.service';
+import { NotificacionService } from '../../servicios/notificacion.service';
+import { Modal } from "../modal/modal";
+
+@Component({
+  selector: 'app-listado-proyectos',
+  imports: [RouterLink, Modal],
+  templateUrl: './listado-proyectos.html',
+  styleUrl: './listado-proyectos.css',
+})
+export class ListadoProyectos {
+
+  projects: Proyecto[] = []; 
+  isLoading: boolean = true;
+
+  isModalVisible: boolean = false;
+  projectToEditId: number = -1;
+  projectToEditName: string = '';
+  
+
+  constructor(private proyectoService: ProyectoService, private router: Router, private notificacion: NotificacionService) {}
+
+  getProjects(): Proyecto[]
+  {
+    return this.projects;
+  }
+
+  ngOnInit(): void {
+    this.loadProjects();
+    //this.debugProjects();
+  }
+
+  debugProjects(projects: Proyecto[]): void
+  {
+    console.log(projects);
+  }
+
+  loadProjects(): void {
+    let projects: Proyecto[] = [];
+    this.isLoading = true;
+    this.proyectoService.getAllProjects().subscribe({
+      next: (data: Proyecto[]) => {
+
+        projects = data;
+        this.isLoading = false;
+
+        console.log(projects);
+        this.projects = projects;
+      },
+      error: (err) => {
+        console.error('Error al cargar la lista de proyectos:', err);
+        this.isLoading = false;
+      }
+    });
+  }
+
+  openEditModal(projectId: number): void {
+    alert(projectId);
+    const project = this.projects.find(p => p.id === projectId);
+    
+    if (project) {
+        this.projectToEditId = projectId;
+        alert(projectId);
+        this.projectToEditName = project.nombre;
+        this.isModalVisible = true;
+        this.notificacion.info(`Abriendo edición para: ${project.nombre}`);
+    } else {
+        this.notificacion.error(`Error: Proyecto ID ${projectId} no encontrado.`);
+    }
+  }
+
+  debug(project: Proyecto){
+    console.log(project.nombre);
+    console.log(project.id);
+  }
+
+  closeModal(): void {
+    this.isModalVisible = false;
+    this.projectToEditId = -1;
+    this.projectToEditName = '';
+  }
+
+  handleSave(event: { id: number, newName: string }): void {
+
+    console.log('ID recibido para guardar:', event.id); // 👈 Añade esto
+    console.log('Nombre nuevo:', event.newName); // 👈 Añade esto
+
+    if (event.id === -1 || event.id === undefined) {
+        this.notificacion.error('Error interno: El ID del proyecto a guardar es -1.');
+        this.closeModal();
+        return;
+    }
+    this.proyectoService.updateProjectName(event.id, event.newName).subscribe({
+      next: (updatedProject) => {
+        // 1. Actualiza el listado localmente
+        const index = this.projects.findIndex(p => p.id === event.id);
+        if (index !== -1) {
+            this.projects[index].nombre = updatedProject.nombre;
+        }
+        
+        this.notificacion.success(`Nombre actualizado a: ${updatedProject.nombre}`);
+        this.closeModal();
+      },
+      error: (err) => {
+        this.notificacion.error('Fallo al actualizar el proyecto. Revisa el endpoint PUT.');
+        console.error('Error PUT:', err);
+        this.closeModal();
+      }
+    });
+  }
+
+  editProject(projectId: number): void {
+
+    this.router.navigate(['/editarProyecto', projectId]);
+  }
+
+  deleteProject(projectId: number): void { 
+    if (confirm(`¿Estás seguro de que quieres eliminar el Proyecto ID: ${projectId}?`)) {
+
+      this.notificacion.success(`Proyecto ${projectId} eliminado correctamente`);
+      // Aquí iría la llamada a la API para eliminar el proyecto
+    }
+  }
+  
+  addUser(projectId: number): void {
+    alert(`Añadir usuario al Proyecto ID: ${projectId}. (Lógica de API pendiente)`);
+    // Aquí iría la llamada a la API para añadir un usuario
+  }
+
+  deleteUser(projectId: number): void {
+    if (confirm(`¿Estás seguro de que quieres eliminar el Proyecto ID: ${projectId}?`)) {
+      alert(`Eliminar Proyecto ID: ${projectId}. (Lógica de API pendiente)`);
+      // Aquí iría la llamada a la API para eliminar el proyecto
+    }
+  }
+}
+
+--- src/app/componentes/login/login.css ---
+
+--- src/app/componentes/login/login.html ---
+<main class="flex-1 flex flex-col items-center justify-center p-6">
+  <section
+  class="w-full max-w-md bg-white rounded-2xl shadow-2xl px-10 py-12 flex flex-col items-center space-y-6">
+  
+    <h2 class="text-3xl italic text-gray-700 font-semibold mb-2">
+      Bienvenido/a
+    </h2>
+    <p class="text-gray-500 text-center mb-4">
+      Inicia sesión para continuar con tu trabajo colaborativo en
+      <span class="text-[#0b4fa1] font-medium">CoWork</span>.
+    </p>
+
+    <form (ngSubmit)="onSubmit()" class="w-full flex flex-col gap-5">
+      <input
+        type="text"
+        id="nombreUsuario"
+        placeholder="Nombre usuario"
+        class="border border-gray-300 rounded-xl px-4 py-3"
+        required
+        [(ngModel)]="nombreUsuario"
+        name="nombreUsuario"
+      />
+      <input
+        type="password"
+        id="password"
+        placeholder="Contraseña"
+        class="border border-gray-300 rounded-xl px-4 py-3"
+        required
+        [(ngModel)]="password_user"
+        name="password_user"
+      />
+      <button
+        type="submit"
+        class="bg-[#0b4fa1] text-white rounded-xl py-3 font-medium text-lg text-center hover:bg-blue-800 transition shadow-md hover:shadow-lg"
+        >Iniciar sesión</button
+      >
+    </form>
+
+    <div class="text-sm text-gray-600 mt-2">
+      <a href="#" class="text-[#0b4fa1] hover:underline"
+        >¿Olvidaste tu contraseña?</a
+      >
+    </div>
+  </section>
+</main>
+--- src/app/componentes/login/login.spec.ts ---
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Login } from './login';
+
+describe('Login', () => {
+  let component: Login;
+  let fixture: ComponentFixture<Login>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Login]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(Login);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+--- src/app/componentes/login/login.ts ---
+import { Component, inject } from '@angular/core';
+import { AuthService } from '../../servicios/auth-service';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-login',
+  imports: [FormsModule],
+  templateUrl: './login.html',
+  styleUrl: './login.css',
+})
+export class Login {
+  nombreUsuario: string = '';
+  password_user: string = '';
+
+  constructor(private authService: AuthService) { }
+
+  onSubmit(): void {
+    const userData = {
+      nombreUsuario: this.nombreUsuario,
+      contraseña: this.password_user
+    };
+
+    // Llama al servicio de autenticación
+    this.authService.login(userData).subscribe(response => {
+      // El manejo de la navegación se realiza en el servicio
+    });
+  }
+}
+
+--- src/app/componentes/modal/modal.css ---
+
+--- src/app/componentes/modal/modal.html ---
+@if (isVisible) {
+  <div class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-2xl w-full max-w-md p-6 animate-fade-in">
+      
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h2 class="text-xl font-bold text-gray-800">Editar Nombre del Proyecto</h2>
+        <button (click)="closeModal()" class="text-gray-400 hover:text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      
+      <form (ngSubmit)="saveChanges()">
+        <label for="projectName" class="block text-sm font-medium text-gray-700 mb-2">
+          Nuevo nombre para el proyecto #{{ projectId }}
+        </label>
+        
+        <input
+          type="text"
+          id="projectName"
+          [(ngModel)]="editedName"
+          name="editedName"
+          required
+          class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#0b4fa1] focus:border-[#0b4fa1] transition mb-6"
+          placeholder="Escribe el nuevo nombre..."
+        />
+
+        <div class="flex justify-end gap-3">
+          <button
+            type="button"
+            (click)="closeModal()"
+            class="px-4 py-2 text-gray-700 bg-gray-200 rounded-xl hover:bg-gray-300 transition"
+          >
+            Cancelar
+          </button>
+          
+          <button
+            type="submit"
+            [disabled]="editedName.trim() === '' || editedName === currentName"
+            class="px-4 py-2 bg-[#0b4fa1] text-white rounded-xl font-medium hover:bg-blue-800 transition disabled:opacity-50"
+          >
+            Guardar Cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+--- src/app/componentes/modal/modal.spec.ts ---
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Modal } from './modal';
+
+describe('Modal', () => {
+  let component: Modal;
+  let fixture: ComponentFixture<Modal>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Modal]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(Modal);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+--- src/app/componentes/modal/modal.ts ---
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-modal',
+  imports: [FormsModule],
+  templateUrl: './modal.html',
+  styleUrl: './modal.css',
+})
+export class Modal {
+
+  // 🟢 Entrada: Indica si el modal debe ser visible
+  @Input() isVisible: boolean = false;
+  
+  // 🟢 Entrada: El ID del proyecto que estamos editando
+  @Input() projectId: number = -1;
+  
+  // 🟢 Entrada: El nombre actual del proyecto
+  @Input() currentName: string = '';
+  
+  // Variable local para el formulario de edición
+  editedName: string = '';
+
+  // 🔴 Salida: Evento cuando el modal debe cerrarse (sin guardar)
+  @Output() close = new EventEmitter<void>();
+  
+  // 🔴 Salida: Evento cuando se guarda, enviando el ID y el nuevo nombre
+  @Output() save = new EventEmitter<{ id: number, newName: string }>();
+
+  constructor() {}
+
+  // Se ejecuta cuando el input currentName cambia
+  ngOnChanges(): void {
+    if (this.currentName) {
+      // Inicializa el campo de edición con el nombre actual
+      this.editedName = this.currentName;
+    }
+  }
+
+  // Cierra el modal sin guardar
+  closeModal(): void {
+    this.close.emit();
+  }
+
+  // Emite el evento de guardar con los datos
+  saveChanges(): void {
+    if (this.projectId !== null && this.editedName.trim() !== '') {
+      this.save.emit({ id: this.projectId, newName: this.editedName.trim() });
+    }
+  }
+}
+
+--- src/app/componentes/nuevo-proyecto/nuevo-proyecto.css ---
+
+--- src/app/componentes/nuevo-proyecto/nuevo-proyecto.html ---
+<main class="flex-1 flex flex-col items-center justify-center p-6">
+  <section
+  class="w-full max-w-lg bg-white rounded-2xl shadow-lg p-10 space-y-8 mx-auto">
+  
+    <div class="flex items-center border-b">
+      <h2 class="text-3xl font-bold text-gray-800">
+        Nuevo Proyecto
+      </h2>
+    </div>
+    
+    <form
+      class="w-full flex flex-col gap-6"
+      (ngSubmit)="createProject()"
+    >
+      <div>
+        <label
+          for="nombre"
+          class="block text-sm font-medium text-gray-700 mb-1"
+          >Nombre del Proyecto</label
+        >
+
+        <input
+          type="text"
+          id="nombre"
+          placeholder="Ej: Rediseño Web CoWork"
+          class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#008080] focus:border-[#008080] transition"
+          required
+          [(ngModel)]="nombreProyecto"
+          name="nombre"
+        />
+      </div>
+      <div>
+        <label
+          for="descripcion"
+          class="block text-sm font-medium text-gray-700 mb-1"
+          >Descripción</label
+        >
+
+        <textarea
+          id="descripcion"
+          rows="4"
+          placeholder="Breve descripción del proyecto..."
+          class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#008080] focus:border-[#008080] transition resize-none"
+          required
+          [(ngModel)]="descripcion"
+          name="descripcion"
+        ></textarea>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 pt-4">
+        <button
+          type="submit"
+          class="flex-1 bg-[#0b4fa1] text-white rounded-xl py-3 font-medium text-lg text-center hover:bg-blue-800 transition shadow-md"
+        >
+          Crear Proyecto
+        </button>
+
+        <button
+          type="button"
+          (click)="cancel()"
+          class="flex-1 bg-gray-300 text-gray-700 rounded-xl py-3 font-medium text-lg text-center hover:bg-gray-400 transition"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </section>
+</main>
+--- src/app/componentes/nuevo-proyecto/nuevo-proyecto.spec.ts ---
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { NuevoProyecto } from './nuevo-proyecto';
+
+describe('NuevoProyecto', () => {
+  let component: NuevoProyecto;
+  let fixture: ComponentFixture<NuevoProyecto>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [NuevoProyecto]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(NuevoProyecto);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+--- src/app/componentes/nuevo-proyecto/nuevo-proyecto.ts ---
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NotificacionService } from '../../servicios/notificacion.service';
+
+@Component({
+  selector: 'app-nuevo-proyecto',
+  imports: [FormsModule],
+  templateUrl: './nuevo-proyecto.html',
+  styleUrl: './nuevo-proyecto.css',
+})
+export class NuevoProyecto {
+  nombreProyecto: string = '';
+  descripcion: string = '';
+
+  constructor(private router: Router, private notificacionService: NotificacionService) {}
+
+  createProject(): void {
+    // Aquí iría la lógica para llamar a un servicio de proyectos (no incluido)
+    console.log('Proyecto a crear:', this.nombreProyecto, this.descripcion);
+    this.notificacionService.success(`Proyecto "${this.nombreProyecto}" creado.`)
+    // Navegar al listado de proyectos después de la creación
+    this.router.navigate(['/listadoProyectos']);
+  }
+
+  cancel(): void {
+    this.router.navigate(['/listadoProyectos']);
+  }
+}
+
+--- src/app/componentes/toast/toast.css ---
+
+--- src/app/componentes/toast/toast.html ---
+@if (isVisible && currentNotification) {
+  <div
+    class="fixed bottom-5 right-5 z-50 transition-transform duration-300"
+    [ngClass]="{ 'transform translate-x-0 opacity-100': isVisible, 
+                  'transform translate-x-full opacity-0': !isVisible }"
+  >
+    <div
+      [ngClass]="getClasses(currentNotification.type)"
+
+      class="text-white border-l-4 rounded shadow-lg p-4 max-w-sm"
+    >
+      <div class="flex items-center">
+        @if (currentNotification.type === 'success') {
+          <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        } @else if (currentNotification.type === 'error') {
+          <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        } @else {
+          <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        }
+        
+        <p class="font-medium">{{ currentNotification.message }}</p>
+      </div>
+    </div>
+  </div>
+}
+--- src/app/componentes/toast/toast.spec.ts ---
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Toast } from './toast';
+
+describe('Toast', () => {
+  let component: Toast;
+  let fixture: ComponentFixture<Toast>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Toast]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(Toast);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+--- src/app/componentes/toast/toast.ts ---
+import { Component, NgModule } from '@angular/core';
+import { Subscription, timer } from 'rxjs';
+import { NotificacionService, NotificationType } from '../../servicios/notificacion.service';
+import { Notification } from '../../modelos/notificacion';
+import { FormsModule } from '@angular/forms';
+import { NgClass } from '@angular/common';
+
+@Component({
+  selector: 'app-toast',
+  imports: [FormsModule, NgClass],
+  templateUrl: './toast.html',
+  styleUrl: './toast.css',
+})
+export class Toast {
+  currentNotification: Notification | null = null;
+  private subscription: Subscription = new Subscription();
+  private timerSubscription: Subscription = new Subscription();
+  isVisible: boolean = false;
+  
+  constructor(private notificationService: NotificacionService) { }
+
+  ngOnInit(): void {
+    // 🟢 Suscribirse al servicio para recibir notificaciones
+    this.subscription = this.notificationService.notification$.subscribe(notification => {
+      this.currentNotification = notification;
+      this.isVisible = true;
+      this.startTimer();
+    });
+  }
+
+  startTimer(): void {
+    // Limpiar el temporizador anterior si existe
+    this.timerSubscription.unsubscribe(); 
+
+    // Ocultar el toast después de 4 segundos
+    this.timerSubscription = timer(4000).subscribe(() => {
+      this.isVisible = false;
+      this.currentNotification = null;
+    });
+  }
+
+  // Método para obtener clases de Tailwind según el tipo
+  getClasses(type: NotificationType): string {
+    switch (type) {
+      case 'success':
+        return 'bg-green-500 border-green-700';
+      case 'error':
+        return 'bg-red-500 border-red-700';
+      case 'info':
+      default:
+        return 'bg-blue-500 border-blue-700';
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+    this.timerSubscription.unsubscribe();
+  }
+}
+
+--- src/app/modelos/notificacion.ts ---
+import { NotificationType } from "../servicios/notificacion.service";
+
+export interface Notification {
+  message: string;
+  type: NotificationType;
+}
+
+--- src/app/modelos/proyecto.ts ---
+export interface Proyecto {
+  id: number;
+  nombre: string;
+  date: string;
+}
+
+--- src/app/modelos/tarea.ts ---
+export interface Tarea {
+  id: number;
+  nombre: string;
+  fechaLimite: string;
+  proyectoId: number;
+}
+
+--- src/app/servicios/auth-service.spec.ts ---
+import { TestBed } from '@angular/core/testing';
+
+import { AuthService } from './auth-service';
+
+describe('AuthService', () => {
+  let service: AuthService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(AuthService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+--- src/app/servicios/auth-service.ts ---
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { Observable, of } from 'rxjs';
+import { catchError, map, tap } from 'rxjs/operators';
+import { NotificacionService } from './notificacion.service';
+
+interface UserData {
+  nombreUsuario: string;
+  contraseña: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+  private API_BASE_URL = 'http://localhost:8080/api';
+  private USER_STORAGE_KEY = 'usuarioLogueado';
+
+  constructor(private http: HttpClient, private router: Router, private notificationService: NotificacionService) { }
+
+  login(userData: UserData): Observable<any> {
+    const url = `${this.API_BASE_URL}/usuarios/login`;
+
+    return this.http.post<any>(url, userData)
+      .pipe(
+        tap(response => {
+          localStorage.setItem(this.USER_STORAGE_KEY, JSON.stringify(response));
+          this.notificationService.success('¡Inicio de sesión exitoso!');
+          this.router.navigate(['/pantallaInicio']);
+        }),
+        catchError(error => {
+          this.notificationService.error('Fallo al iniciar sesión: Acceso denegado o error de conexión.')
+          return of(null);
+        })
+      );
+  }
+
+  logout(): void {
+    localStorage.removeItem(this.USER_STORAGE_KEY);
+    this.router.navigate(['/login']);
+  }
+
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem(this.USER_STORAGE_KEY);
+  }
+
+  getLoggedInUser(): any {
+    const userString = localStorage.getItem(this.USER_STORAGE_KEY);
+    return userString ? JSON.parse(userString) : null;
+  }
+}
+--- src/app/servicios/notificacion.service.spec.ts ---
+import { TestBed } from '@angular/core/testing';
+
+import { NotificacionService } from './notificacion.service';
+
+describe('NotificacionService', () => {
+  let service: NotificacionService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(NotificacionService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+--- src/app/servicios/notificacion.service.ts ---
+import { Injectable } from '@angular/core';
+import { Observable, Subject } from 'rxjs';
+import { Notification } from '../modelos/notificacion';
+
+export type NotificationType = 'success' | 'error' | 'info';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class NotificacionService {
+  private notificationSubject = new Subject<Notification>();
+  
+  // Exponemos el Subject como un Observable para que los componentes se suscriban
+  notification$: Observable<Notification> = this.notificationSubject.asObservable();
+
+  constructor() { }
+
+  private showNotification(message: string, type: NotificationType) {
+    // Envía el nuevo objeto de notificación a todos los suscriptores
+    this.notificationSubject.next({ message, type });
+  }
+
+  // Métodos de acceso rápido
+  success(message: string): void {
+    this.showNotification(message, 'success');
+  }
+
+  error(message: string): void {
+    this.showNotification(message, 'error');
+  }
+
+  info(message: string): void {
+    this.showNotification(message, 'info');
+  }
+}
+
+--- src/app/servicios/proyecto.service.spec.ts ---
+import { TestBed } from '@angular/core/testing';
+
+import { ProyectoService } from './proyecto.service';
+
+describe('ProyectoService', () => {
+  let service: ProyectoService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(ProyectoService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+--- src/app/servicios/proyecto.service.ts ---
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Proyecto } from '../modelos/proyecto';
+
+export interface Project {
+  id: number;
+  nombre: string;
+  date: string;
+}
+
+@Injectable({
+  providedIn: 'root' 
+})
+export class ProyectoService {
+  private API_BASE_URL = 'http://localhost:8080/api';
+  private PROJECT_API_URL = `${this.API_BASE_URL}/proyectos`;
+
+  constructor(private http: HttpClient) { }
+
+  getAllProjects(): Observable<Project[]> {
+    return this.http.get<Project[]>(this.PROJECT_API_URL);
+  }
+
+  updateProjectName(id: number, newName: string): Observable<Proyecto> {
+    const updateUrl = `${this.PROJECT_API_URL}/modificar/${id}`;
+    
+    const body = { nombre: newName }; 
+    
+    return this.http.put<Proyecto>(updateUrl, body);
+  }
+}
+--- src/app/servicios/tarea.service.spec.ts ---
+import { TestBed } from '@angular/core/testing';
+
+import { TareaService } from './tarea.service';
+
+describe('TareaService', () => {
+  let service: TareaService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(TareaService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+--- src/app/servicios/tarea.service.ts ---
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Tarea } from '../modelos/tarea';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class TareaService {
+  private API_BASE_URL = 'http://localhost:8080/api';
+  private TASK_API_URL = `${this.API_BASE_URL}/tareas`;
+
+  constructor(private http: HttpClient) { }
+
+  getAllTasks(): Observable<Tarea[]> {
+    return this.http.get<Tarea[]>(this.TASK_API_URL);
+  }
+}
+
+--- src/index.html ---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CoWork</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
+
+--- src/main.ts ---
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
+
+bootstrapApplication(App, appConfig)
+  .catch((err) => console.error(err));
+
+--- src/styles.css ---
+/* You can add global styles to this file, and also import other style files */
+
+--- tsconfig.app.json ---
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "types": []
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts"
+  ]
+}
+
+--- tsconfig.json ---
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "typeCheckHostBindings": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
+}
+
+--- tsconfig.spec.json ---
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/spec",
+    "types": [
+      "jasmine"
+    ]
+  },
+  "include": [
+    "src/**/*.ts"
+  ]
+}
+
+--- End of Listing ---

@@ -1,0 +1,47 @@
+@if (isVisible) {
+  <div class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-2xl w-full max-w-md p-6 animate-fade-in">
+      
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h2 class="text-xl font-bold text-gray-800">Editar Nombre del Proyecto</h2>
+        <button (click)="closeModal()" class="text-gray-400 hover:text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      
+      <form (ngSubmit)="saveChanges()">
+        <label for="projectName" class="block text-sm font-medium text-gray-700 mb-2">
+          Nuevo nombre para el proyecto #{{ projectId }}
+        </label>
+        
+        <input
+          type="text"
+          id="projectName"
+          [(ngModel)]="editedName"
+          name="editedName"
+          required
+          class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#0b4fa1] focus:border-[#0b4fa1] transition mb-6"
+          placeholder="Escribe el nuevo nombre..."
+        />
+
+        <div class="flex justify-end gap-3">
+          <button
+            type="button"
+            (click)="closeModal()"
+            class="px-4 py-2 text-gray-700 bg-gray-200 rounded-xl hover:bg-gray-300 transition"
+          >
+            Cancelar
+          </button>
+          
+          <button
+            type="submit"
+            [disabled]="editedName.trim() === '' || editedName === currentName"
+            class="px-4 py-2 bg-[#0b4fa1] text-white rounded-xl font-medium hover:bg-blue-800 transition disabled:opacity-50"
+          >
+            Guardar Cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

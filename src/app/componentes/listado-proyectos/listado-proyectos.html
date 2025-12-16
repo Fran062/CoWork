@@ -1,0 +1,63 @@
+<section class="w-full bg-white rounded-2xl shadow-lg p-8 space-y-6 mb-6">
+  <div class="flex justify-between items-center border-b pb-3">
+    <h2 class="text-2xl italic font-semibold text-gray-800">Mis proyectos</h2>
+    <a
+      [routerLink]="['/creacionNuevoProyecto']"
+      class="bg-[#0b4fa1] text-white rounded-xl px-4 py-2 font-medium hover:bg-blue-800 transition"
+    >
+      + Nuevo proyecto
+    </a>
+  </div>
+
+  @if (isLoading) {
+  <p class="text-gray-600 p-4">Cargando listado de proyectos...</p>
+  } @else { @if (projects.length > 0) {
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-gray-300 text-gray-700">
+          <th class="py-3 px-4 font-medium">Nombre</th>
+          <th class="py-3 px-4 text-center"></th>
+          <th class="py-3 px-4 text-center"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (project of projects; track project.idProyecto) {
+        <tr class="border-b hover:bg-gray-200 transition">
+          <td class="td-link-container">
+            <a [routerLink]="['/gestionProyecto', project.idProyecto]" class="full-cell-link">
+              <span>{{ project.nombre }}</span>
+            </a>
+          </td>
+
+          <td class="py-3 px-4 text-center">
+            <button
+              (click)="openEditModal(project.idProyecto)"
+              class="text-blue-600 font-medium hover:text-blue-800 hover:underline transition"
+            >
+              Editar nombre del Proyecto
+            </button>
+          </td>
+
+          <app-modal
+            [isVisible]="isModalVisible"
+            [projectId]="projectToEditId"
+            [currentName]="projectToEditName"
+            (close)="closeModal()"
+            (save)="handleSave($event)"
+          ></app-modal>
+
+          <td class="py-3 px-4 text-red-600 font-medium text-center">
+            <a (click)="deleteProject(project.idProyecto)" class="hover:underline cursor-pointer"
+              >x Eliminar proyecto</a
+            >
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  } @else {
+  <p class="text-gray-600 p-4">Aún no tienes proyectos creados. ¡Empieza uno!</p>
+  } }
+</section>

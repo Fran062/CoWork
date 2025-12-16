@@ -1,0 +1,68 @@
+<main class="flex-1 flex flex-col items-center justify-center p-6">
+  <section
+  class="w-full max-w-lg bg-white rounded-2xl shadow-lg p-10 space-y-8 mx-auto">
+  
+    <div class="flex items-center border-b">
+      <h2 class="text-3xl font-bold text-gray-800">
+        Nuevo Proyecto
+      </h2>
+    </div>
+    
+    <form
+      class="w-full flex flex-col gap-6"
+      (ngSubmit)="createProject()"
+    >
+      <div>
+        <label
+          for="nombre"
+          class="block text-sm font-medium text-gray-700 mb-1"
+          >Nombre del Proyecto</label
+        >
+
+        <input
+          type="text"
+          id="nombre"
+          placeholder="Ej: Rediseño Web CoWork"
+          class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#008080] focus:border-[#008080] transition"
+          required
+          [(ngModel)]="nombreProyecto"
+          name="nombre"
+        />
+      </div>
+      <div>
+        <label
+          for="descripcion"
+          class="block text-sm font-medium text-gray-700 mb-1"
+          >Descripción</label
+        >
+
+        <textarea
+          id="descripcion"
+          rows="4"
+          placeholder="Breve descripción del proyecto..."
+          class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#008080] focus:border-[#008080] transition resize-none"
+          required
+          [(ngModel)]="descripcion"
+          name="descripcion"
+        ></textarea>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 pt-4">
+        <button
+          type="submit"
+          class="flex-1 bg-[#0b4fa1] text-white rounded-xl py-3 font-medium text-lg text-center hover:bg-blue-800 transition shadow-md"
+        >
+          Crear Proyecto
+        </button>
+
+        <button
+          type="button"
+          (click)="cancel()"
+          class="flex-1 bg-gray-300 text-gray-700 rounded-xl py-3 font-medium text-lg text-center hover:bg-gray-400 transition"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </section>
+</main>
